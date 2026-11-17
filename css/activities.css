@@ -1,0 +1,365 @@
+/* ==========================================================================
+   activities.css — Estilos propios de las actividades
+   Cada actividad usa un prefijo de clase único (.breathing__*). Los
+   componentes reutilizables (.btn, .field) viven en components.css.
+   ========================================================================== */
+
+.activity-stage {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   Respiración guiada
+   -------------------------------------------------------------------------- */
+
+.breathing {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 40rem;
+}
+
+.breathing__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(15rem, 45vw, 21rem);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.breathing__orb {
+  width: clamp(9rem, 32vw, 14rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      color-mix(in srgb, var(--color-accent) 22%, transparent),
+      transparent 65%
+    ),
+    var(--color-accent-soft);
+  box-shadow: 0 0 0 0.75rem color-mix(in srgb, var(--color-accent) 8%, transparent);
+  transform: scale(var(--orb-scale, 0.6));
+  will-change: transform;
+}
+
+/* Sin animación de escala: el progreso se sigue con la barra y el texto. */
+@media (prefers-reduced-motion: reduce) {
+  .breathing__orb {
+    transform: none;
+    will-change: auto;
+  }
+}
+
+.breathing__readout {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  gap: var(--space-1);
+  text-align: center;
+  pointer-events: none;
+}
+
+.breathing__phase {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.breathing__count {
+  color: var(--color-accent);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.breathing__progress {
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-4);
+  left: var(--space-5);
+  height: 0.35rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-alt);
+  overflow: hidden;
+}
+
+.breathing__progress-bar {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.breathing__status {
+  min-height: 1.6em;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.breathing__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.breathing__controls .field {
+  flex: 1 1 12rem;
+}
+
+/* --------------------------------------------------------------------------
+   Temporizador de enfoque
+   -------------------------------------------------------------------------- */
+
+.focus-timer {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 40rem;
+}
+
+.focus-timer__stage {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: clamp(var(--space-5), 6vw, var(--space-8)) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.focus-timer__block {
+  padding: 0.15rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-soft);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* El descanso usa una superficie neutra: el color no es el único indicador
+   (el texto del bloque siempre está visible). */
+.focus-timer[data-block="break"] .focus-timer__block {
+  background-color: var(--color-surface-alt);
+}
+
+.focus-timer__time {
+  font-size: clamp(3rem, 12vw, 5rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-timer__progress {
+  width: min(100%, 22rem);
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-alt);
+  overflow: hidden;
+}
+
+.focus-timer__progress-bar {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.focus-timer__status {
+  min-height: 1.6em;
+  color: var(--color-text-muted);
+}
+
+.focus-timer__controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  align-items: end;
+  gap: var(--space-3);
+}
+
+/* --------------------------------------------------------------------------
+   Sonido ambiente
+   -------------------------------------------------------------------------- */
+
+.ambient-sound {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 40rem;
+}
+
+.ambient-sound__stage {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: clamp(var(--space-5), 6vw, var(--space-8)) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.ambient-sound__name {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* El estado no depende solo del color: siempre hay texto visible. */
+.ambient-sound[data-state="playing"] .ambient-sound__name {
+  color: var(--color-accent);
+}
+
+.ambient-sound__state {
+  min-height: 1.6em;
+  color: var(--color-text-muted);
+}
+
+.ambient-sound__controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.ambient-sound__volume {
+  grid-column: 1 / -1;
+}
+
+.ambient-sound__volume-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.ambient-sound__volume-value {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ambient-sound__note {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Juego de concentración
+   -------------------------------------------------------------------------- */
+
+.memory {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 40rem;
+}
+
+.memory__intro,
+.memory__help {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+}
+
+.memory__controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.memory__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.memory__stat {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.memory__status {
+  min-height: 1.6em;
+  color: var(--color-text-muted);
+}
+
+.memory__board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.memory__card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-alt);
+  color: var(--color-accent);
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition),
+    transform var(--transition);
+}
+
+/* Dorso decorativo: no contiene texto ni símbolo alguno. */
+.memory__card::after {
+  content: "";
+  width: 36%;
+  aspect-ratio: 1;
+  border: 2px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.memory__card:hover:not(.is-matched) {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+.memory__card.is-revealed {
+  background-color: var(--color-surface);
+}
+
+.memory__card.is-revealed::after {
+  content: none;
+}
+
+.memory__card.is-matched {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  cursor: default;
+}
+
+.memory__board[data-phase="resolving"] .memory__card {
+  cursor: progress;
+}
+
+.memory__board[data-phase="won"] .memory__card {
+  cursor: default;
+}
+
+.memory__icon {
+  width: clamp(1.4rem, 7vw, 2.1rem);
+  height: clamp(1.4rem, 7vw, 2.1rem);
+}

@@ -1,0 +1,230 @@
+/* ==========================================================================
+   base.css — Reset, tokens de diseño y tipografía
+   Todos los colores viven aquí como custom properties. Los componentes no
+   usan valores literales para que el tema claro/oscuro se resuelva en un
+   único lugar.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul[class],
+ol[class] {
+  padding: 0;
+  list-style: none;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Tokens — tema claro (por defecto)
+   -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* Tipografía */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-size-base: 1rem;
+  --leading: 1.6;
+
+  /* Espaciado (escala de 4 px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Formas */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.375rem;
+  --radius-pill: 999px;
+
+  /* Movimiento */
+  --transition: 180ms ease;
+
+  /* Color — claro */
+  --color-bg: #f4f7f5;
+  --color-bg-accent: #e3efea;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef3f1;
+  --color-text: #17211f;
+  --color-text-muted: #52625d;
+  --color-border: #d3dfda;
+  /* Borde de controles interactivos: WCAG 1.4.11 (≥ 3:1 sobre superficie).
+     #758a84 mide 3,67 sobre #ffffff y 3,27 sobre #eef3f1. */
+  --color-border-strong: #758a84;
+  --color-accent: #2b6f60;
+  --color-accent-hover: #235a4e;
+  --color-accent-contrast: #ffffff;
+  --color-accent-soft: #dcece6;
+  --color-focus: #14584a;
+  --shadow-sm: 0 1px 2px rgb(15 30 27 / 0.06), 0 6px 18px rgb(15 30 27 / 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   Tokens — tema oscuro
+   -------------------------------------------------------------------------- */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #0e1517;
+  --color-bg-accent: #132023;
+  --color-surface: #151f22;
+  --color-surface-alt: #1b282b;
+  --color-text: #e8f0ee;
+  --color-text-muted: #a7b8b4;
+  --color-border: #2b3c40;
+  /* #62827e mide 4,01 sobre #151f22 y 3,62 sobre #1b282b (≥ 3:1, WCAG 1.4.11). */
+  --color-border-strong: #62827e;
+  --color-accent: #74c9b6;
+  --color-accent-hover: #93d9c9;
+  --color-accent-contrast: #06211b;
+  --color-accent-soft: #1b2f2c;
+  --color-focus: #a5e3d5;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 22px rgb(0 0 0 / 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   Base tipográfica
+   -------------------------------------------------------------------------- */
+
+html {
+  background-color: var(--color-bg);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--leading);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image: radial-gradient(
+    circle at 12% 0%,
+    var(--color-bg-accent),
+    transparent 55%
+  );
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw + 1rem, 2.9rem);
+}
+
+h2 {
+  font-size: clamp(1.25rem, 1.2vw + 1rem, 1.55rem);
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   Accesibilidad
+   -------------------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Se usa !important de forma deliberada: es el patrón canónico para anular
+   animaciones de terceros y de componentes sin tocar cada regla. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
